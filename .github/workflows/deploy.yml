@@ -1,0 +1,25 @@
+name: Deploy to OCI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to OCI
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: ${{ secrets.OCI_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          script: |
+            cd ~/nahwan-kim || git clone https://github.com/cyberneum/nahwan-kim.git ~/nahwan-kim
+            cd ~/nahwan-kim
+            git pull origin main
+            docker compose build --no-cache
+            docker compose up -d
+            docker image prune -f
