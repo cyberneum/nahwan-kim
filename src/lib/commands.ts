@@ -1,3 +1,19 @@
+import {
+  ASCII_BANNER,
+  VIRTUAL_FS,
+  VIRTUAL_FILES,
+  PORTFOLIO,
+  HACK_LINES,
+} from "./portfolio-data";
+import {
+  randomFortune,
+  renderSkills,
+  renderProjects,
+  renderContact,
+  renderSocial,
+  renderEmail,
+} from "./ascii-helpers";
+
 export interface CommandResult {
   output: string[];
   isHTML?: boolean;
@@ -5,287 +21,76 @@ export interface CommandResult {
   theme?: string;
 }
 
-const ASCII_ART = `
- ███╗   ██╗ █████╗ ██╗  ██╗██╗    ██╗ █████╗ ███╗   ██╗
- ████╗  ██║██╔══██╗██║  ██║██║    ██║██╔══██╗████╗  ██║
- ██╔██╗ ██║███████║███████║██║ █╗ ██║███████║██╔██╗ ██║
- ██║╚██╗██║██╔══██║██╔══██║██║███╗██║██╔══██║██║╚██╗██║
- ██║ ╚████║██║  ██║██║  ██║╚███╔███╔╝██║  ██║██║ ╚████║
- ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
-`;
-
-const FORTUNES = [
-  '"Any fool can write code that a computer can understand. Good programmers write code that humans can understand." — Martin Fowler',
-  '"First, solve the problem. Then, write the code." — John Johnson',
-  '"Experience is the name everyone gives to their mistakes." — Oscar Wilde',
-  '"In order to be irreplaceable, one must always be different." — Coco Chanel',
-  '"Java is to JavaScript what car is to Carpet." — Chris Heilmann',
-  '"Knowledge is power." — Francis Bacon',
-  '"Sometimes it pays to stay in bed on Monday, rather than spending the rest of the week debugging Monday\'s code." — Dan Salomon',
-  '"Simplicity is the soul of efficiency." — Austin Freeman',
-  '"Before software can be reusable it first has to be usable." — Ralph Johnson',
-  '"Make it work, make it right, make it fast." — Kent Beck',
-  '"The best error message is the one that never shows up." — Thomas Fuchs',
-  '"Talk is cheap. Show me the code." — Linus Torvalds',
-  '"Programs must be written for people to read, and only incidentally for machines to execute." — Harold Abelson',
-  '"The most disastrous thing that you can ever learn is your first programming language." — Alan Kay',
-  '"Weeks of coding can save you hours of planning." — Unknown',
-];
-
 let currentDir = "~";
-
-const VIRTUAL_FS: Record<string, string[]> = {
-  "~": ["resume.txt", "about.md", "projects/", "byteria/", ".bashrc"],
-  "~/projects": ["nahwan.kim/", "byteria-web/", "iot-dashboard/"],
-  "~/byteria": ["README.md", "services.txt", "clients.txt"],
-};
-
-const VIRTUAL_FILES: Record<string, string[]> = {
-  "resume.txt": [
-    "═══════════════════════════════════════════════",
-    "  NAHWAN KIM  |  Full-Stack + Embedded Engineer",
-    "═══════════════════════════════════════════════",
-    "",
-    "CONTACT",
-    "  Email   : me@nahwan.kim / nhkim@byteria.im",
-    "  Web      : byteria.im",
-    "  Location : Seoul, South Korea",
-    "",
-    "SUMMARY",
-    "  Founder & sole developer at Byteria (2022~).",
-    "  Full-stack dev with a love for hardware.",
-    "  Builds web, mobile, desktop, server infra,",
-    "  embedded systems, and IoT — all in one.",
-    "",
-    "EXPERIENCE",
-    "  Byteria  |  Founder & Developer  |  2022 ~ present",
-    "    - Solo software house / 1-person dev studio",
-    "    - Web, mobile, embedded, infra consulting",
-    "",
-    "SKILLS",
-    "  Languages : TypeScript, Python, Go, .NET, C",
-    "  Frontend  : React, Next.js, Vue.js",
-    "  Mobile    : React Native, Flutter",
-    "  Backend   : Node.js, FastAPI, Go",
-    "  DevOps    : Docker, K8s, AWS, GCP",
-    "  Embedded  : Arduino, ESP32, RTOS",
-    "",
-    "  [ Type 'skills' for the full breakdown ]",
-    "",
-  ],
-  "about.md": [
-    "# About Nahwan Kim",
-    "",
-    "Hi! I'm a full-stack developer and embedded engineer",
-    "based in Seoul, South Korea.",
-    "",
-    "## What I do",
-    "I run **Byteria** (byteria.im), a 1-person dev studio",
-    "building software across every layer of the stack:",
-    "  - Web & mobile apps",
-    "  - Server infrastructure",
-    "  - Embedded / IoT devices",
-    "",
-    "## Philosophy",
-    "Good software is invisible — it just works.",
-    "I obsess over the details so users don't have to.",
-    "",
-    "[ Type 'about' for the terminal version ]",
-  ],
-  ".bashrc": [
-    "# ~/.bashrc — Nahwan's shell config",
-    "",
-    'export COFFEE="always"',
-    'export SLEEP="optional"',
-    'export PASSION="required"',
-    "",
-    'alias ll="ls -la"',
-    'alias gs="git status"',
-    'alias yolo="git push --force"',
-    "",
-    "# If it ain't broke, add more features.",
-  ],
-  "README.md": [
-    "# Byteria",
-    "",
-    "Software studio run by Nahwan Kim.",
-    "Est. 2022, Seoul, South Korea.",
-    "",
-    "We build things that work.",
-    "",
-    "→ byteria.im",
-  ],
-  "services.txt": [
-    "Byteria Services",
-    "════════════════",
-    "  · Web application development",
-    "  · Mobile app (iOS / Android)",
-    "  · Desktop application",
-    "  · Server & cloud infrastructure",
-    "  · Database design & optimization",
-    "  · Embedded / IoT systems",
-    "",
-    "Contact: nhkim@byteria.im",
-  ],
-};
 
 const commands: Record<string, (args?: string) => CommandResult> = {
   help: () => ({
     output: [
-      "Available commands:",
+      "사용 가능한 명령어:",
       "",
-      "  about          — Who am I?",
-      "  skills         — Technical skills & stack",
-      "  projects       — Things I've built",
-      "  contact        — How to reach me",
-      "  social         — Social & web links",
-      "  email          — Email address",
-      "  whoami         — Current user",
-      "  date           — Current date & time",
-      "  clear          — Clear terminal",
-      "  echo [text]    — Echo text back",
-      "  banner         — Show welcome banner",
-      "  history        — Command history",
+      "  about          — 나는 누구?",
+      "  skills         — 기술 스택",
+      "  projects       — 만들어 온 것들",
+      "  contact        — 연락처",
+      "  social         — 소셜 & 웹 링크",
+      "  email          — 이메일 주소",
+      "  whoami         — 현재 사용자",
+      "  date           — 현재 날짜 & 시간",
+      "  clear          — 터미널 초기화",
+      "  echo [text]    — 텍스트 출력",
+      "  banner         — 환영 배너 보기",
+      "  history        — 명령어 기록",
       "",
-      "  ls             — List files",
-      "  cat [file]     — Read a file",
-      "  cd [dir]       — Change directory",
-      "  pwd            — Current directory",
+      "  ls             — 파일 목록",
+      "  cat [file]     — 파일 읽기",
+      "  cd [dir]       — 디렉토리 이동",
+      "  pwd            — 현재 디렉토리",
       "",
-      "  neofetch       — System info (neofetch style)",
-      "  fortune        — Random developer quote",
-      "  coffee         — Essential fuel",
-      "  matrix         — Go deeper...",
-      "  hack           — Totally legit hacking",
-      "  sudo rm -rf /  — Don't.",
-      "  theme [name]   — Change color theme",
+      "  neofetch       — 시스템 정보",
+      "  fortune        — 랜덤 개발자 명언",
+      "  coffee         — 필수 연료",
+      "  matrix         — 더 깊이...",
+      "  hack           — 완전 합법 해킹",
+      "  sudo rm -rf /  — 하지 마세요.",
+      "  theme [name]   — 색상 테마 변경",
       "                   (dracula|monokai|nord|solarized)",
       "",
-      'Tip: Press Tab to autocomplete commands.',
-      'Tip: Use ↑ / ↓ to navigate command history.',
+      '팁: Tab 키로 명령어를 자동완성할 수 있어요.',
+      '팁: ↑ / ↓ 키로 이전 명령어를 탐색할 수 있어요.',
     ],
   }),
 
   about: () => ({
     output: [
-      ...ASCII_ART.split("\n"),
-      "  Hi, I'm Nahwan Kim (김나환).",
+      ...ASCII_BANNER.split("\n"),
+      `  안녕하세요, ${PORTFOLIO.nameKo}입니다.`,
       "",
-      "  Full-stack developer & embedded engineer.",
-      "  Founder of Byteria — a 1-person software studio",
-      "  building web, mobile, desktop, infra, and IoT",
-      "  solutions since 2022.",
+      "  풀스택 개발자 겸 임베디드 엔지니어입니다.",
+      `  1인 소프트웨어 스튜디오 ${PORTFOLIO.studio.name}의 창립자로`,
+      "  웹, 모바일, 데스크톱, 인프라, IoT",
+      `  솔루션을 ${PORTFOLIO.studio.founded}년부터 만들고 있습니다.`,
       "",
-      "  Based in Seoul, South Korea.",
-      "  I ship code across every layer of the stack.",
+      "  서울에서 활동하고 있습니다.",
+      "  모든 영역의 코드를 배포합니다.",
       "",
-      '  Type "skills"   to see what I work with.',
-      '  Type "projects" to see what I\'ve shipped.',
-      '  Type "contact"  to get in touch.',
+      '  "skills"를 입력하면 기술 스택을 볼 수 있어요.',
+      '  "projects"를 입력하면 프로젝트를 볼 수 있어요.',
+      '  "contact"를 입력하면 연락처를 볼 수 있어요.',
     ],
   }),
 
-  skills: () => ({
-    output: [
-      "Technical Skills",
-      "════════════════════════════════════════════════",
-      "",
-      "  FRONTEND",
-      "  TypeScript  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░  90%",
-      "  React       ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░  85%",
-      "  Next.js     ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░  85%",
-      "  Vue.js      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░  70%",
-      "",
-      "  BACKEND",
-      "  Node.js     ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░  80%",
-      "  Python      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░  75%",
-      "  Go          ▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░  60%",
-      "  .NET        ▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░  60%",
-      "",
-      "  MOBILE",
-      "  React Native▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░  75%",
-      "  Flutter     ▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░  55%",
-      "",
-      "  DEVOPS & CLOUD",
-      "  Docker      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░  80%",
-      "  Kubernetes  ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░  65%",
-      "  AWS / GCP   ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░  65%",
-      "",
-      "  EMBEDDED / IoT",
-      "  Arduino     ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░  75%",
-      "  ESP32       ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░  70%",
-      "",
-    ],
-  }),
+  skills: () => ({ output: renderSkills() }),
 
-  projects: () => ({
-    output: [
-      "Projects",
-      "════════════════════════════════════════════════",
-      "",
-      "  ┌──────────────────────────────────────────┐",
-      "  │  Byteria                                 │",
-      "  │  1-person software studio (2022~present) │",
-      "  │  Web · Mobile · Infra · Embedded · IoT   │",
-      "  │  → byteria.im                            │",
-      "  └──────────────────────────────────────────┘",
-      "",
-      "  ┌──────────────────────────────────────────┐",
-      "  │  nahwan.kim                              │",
-      "  │  This terminal portfolio site            │",
-      "  │  Stack: Next.js, TypeScript, Tailwind    │",
-      "  │  → nahwan.kim                            │",
-      "  └──────────────────────────────────────────┘",
-      "",
-      "  ┌──────────────────────────────────────────┐",
-      "  │  IoT Dashboard                           │",
-      "  │  Real-time sensor monitoring platform    │",
-      "  │  Stack: ESP32, MQTT, React, Node.js      │",
-      "  └──────────────────────────────────────────┘",
-      "",
-      '  Type "cat resume.txt" for full history.',
-    ],
-  }),
+  projects: () => ({ output: renderProjects() }),
 
-  contact: () => ({
-    output: [
-      "Contact",
-      "════════════════════════════════════════════════",
-      "",
-      "  Personal  → me@nahwan.kim",
-      "  Business  → nhkim@byteria.im",
-      "  Web       → byteria.im",
-      "",
-      "  Feel free to reach out — I don't bite.",
-      '  (Unless you send "Hi" with no context.)',
-    ],
-  }),
+  contact: () => ({ output: renderContact() }),
 
-  social: () => ({
-    output: [
-      "Links",
-      "════════════════════════════════════════════════",
-      "",
-      "  Byteria   → byteria.im",
-      "  Portfolio → nahwan.kim",
-      "  Email     → me@nahwan.kim",
-      "",
-      "  (More links coming soon...)",
-    ],
-  }),
+  social: () => ({ output: renderSocial() }),
 
-  email: () => ({
-    output: [
-      "",
-      "  Personal : me@nahwan.kim",
-      "  Business : nhkim@byteria.im",
-      "",
-      "  Both work — pick whichever fits.",
-    ],
-  }),
+  email: () => ({ output: renderEmail() }),
 
   whoami: () => ({
-    output: ["visitor@nahwan.kim"],
+    output: [`${PORTFOLIO.username}@${PORTFOLIO.hostname}`],
   }),
 
   date: () => ({
@@ -301,14 +106,11 @@ const commands: Record<string, (args?: string) => CommandResult> = {
 
   banner: () => ({
     output: [
-      "╔══════════════════════════════════════════════════╗",
-      "║                                                  ║",
-      "║   Welcome to nahwan.kim                          ║",
-      "║                                                  ║",
-      '║   Type "help" to see available commands.         ║',
-      '║   Type "about" to learn more about me.           ║',
-      "║                                                  ║",
-      "╚══════════════════════════════════════════════════╝",
+      "",
+      "  nahwan.kim에 오신 것을 환영합니다",
+      "",
+      '  "help"를 입력하면 사용 가능한 명령어를 볼 수 있어요.',
+      '  "about"을 입력하면 저에 대해 알 수 있어요.',
       "",
     ],
   }),
@@ -333,29 +135,12 @@ const commands: Record<string, (args?: string) => CommandResult> = {
       "",
       "  Languages  TypeScript · Python · Go · .NET · C",
       "  Interests  Code · Hardware · Coffee · Keyboards",
-      "  Studio     Byteria (byteria.im) — est. 2022",
+      `  Studio     ${PORTFOLIO.studio.name} (${PORTFOLIO.web.studio}) — est. ${PORTFOLIO.studio.founded}`,
       "",
     ],
   }),
 
-  fortune: () => {
-    const quote = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
-    return {
-      output: [
-        "",
-        "  ┌─────────────────────────────────────────┐",
-        `  │ ${quote.substring(0, 41).padEnd(41)} │`,
-        ...(quote.length > 41
-          ? quote
-              .substring(41)
-              .match(/.{1,41}/g)!
-              .map((l) => `  │ ${l.padEnd(41)} │`)
-          : []),
-        "  └─────────────────────────────────────────┘",
-        "",
-      ],
-    };
-  },
+  fortune: () => ({ output: randomFortune() }),
 
   coffee: () => ({
     output: [
@@ -521,6 +306,8 @@ const COMMAND_LIST = [
 export function getCommandList(): string[] {
   return COMMAND_LIST;
 }
+
+export { HACK_LINES };
 
 export function executeCommand(
   input: string,

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
+/* ── Design tokens (shared) ─────────────────────────────── */
 :root {
+  /* Terminal theme — dracula (default) */
   --bg: #282a36;
   --bg-darker: #1e1f29;
   --titlebar: #21222c;
@@ -10,7 +12,10 @@
   --purple: #bd93f9;
 }
 
-* {
+/* ── Reset ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -19,10 +24,22 @@
 html,
 body {
   height: 100%;
+}
+
+/* ── Village page (/) ───────────────────────────────────── */
+body {
+  font-family: var(--font-sans, "Nunito", sans-serif);
+  background: #f0f4f8;
+  color: #1a202c;
+}
+
+/* ── Terminal page (/cli) ────────────────────────────────── */
+.terminal-page {
   background: var(--bg-darker);
-  font-family:
-    "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", "Consolas",
-    monospace;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  font-family: var(--font-mono, "JetBrains Mono", "Fira Code", "SF Mono", monospace);
 }
 
 .terminal-window {
@@ -117,21 +134,17 @@ body {
   color: var(--text);
 }
 
-@media (max-width: 640px) {
-  .terminal-window {
-    width: 100%;
-    height: 100vh;
-    max-height: 100vh;
-    border-radius: 0;
-    top: 0;
-    left: 0;
-    transform: none;
-  }
-
-  .terminal-body {
-    font-size: 12px;
-    padding: 12px;
-  }
+/* ── Accessibility ───────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Subtle CRT scanline effect */
@@ -151,4 +164,21 @@ body {
     transparent 2px
   );
   z-index: 10;
+}
+
+@media (max-width: 640px) {
+  .terminal-window {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    top: 0;
+    left: 0;
+    transform: none;
+  }
+
+  .terminal-body {
+    font-size: 12px;
+    padding: 12px;
+  }
 }

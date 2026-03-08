@@ -8,83 +8,21 @@ import {
   KeyboardEvent,
 } from "react";
 import { executeCommand, getCommandList, WELCOME_MESSAGE } from "@/lib/commands";
+import { THEMES, HACK_LINES } from "@/lib/portfolio-data";
 
 interface HistoryLine {
-  type: "input" | "output";
+  type: "input" | "output" | "welcome";
   content: string;
 }
-
-const THEMES: Record<string, Record<string, string>> = {
-  dracula: {
-    "--bg": "#282a36",
-    "--bg-darker": "#1e1f29",
-    "--titlebar": "#21222c",
-    "--text": "#f8f8f2",
-    "--green": "#50fa7b",
-    "--cyan": "#8be9fd",
-    "--purple": "#bd93f9",
-  },
-  monokai: {
-    "--bg": "#272822",
-    "--bg-darker": "#1e1f1c",
-    "--titlebar": "#1e1f1c",
-    "--text": "#f8f8f2",
-    "--green": "#a6e22e",
-    "--cyan": "#66d9e8",
-    "--purple": "#ae81ff",
-  },
-  nord: {
-    "--bg": "#2e3440",
-    "--bg-darker": "#242933",
-    "--titlebar": "#242933",
-    "--text": "#d8dee9",
-    "--green": "#a3be8c",
-    "--cyan": "#88c0d0",
-    "--purple": "#b48ead",
-  },
-  solarized: {
-    "--bg": "#002b36",
-    "--bg-darker": "#001f27",
-    "--titlebar": "#001f27",
-    "--text": "#839496",
-    "--green": "#859900",
-    "--cyan": "#2aa198",
-    "--purple": "#6c71c4",
-  },
-};
-
-const HACK_LINES = [
-  "Initializing payload...",
-  "Bypassing firewall [██████████] 100%",
-  "Connecting to mainframe...",
-  "Cracking RSA-4096... just kidding, that would take forever.",
-  "Injecting SQL... SELECT * FROM secrets WHERE value='priceless'",
-  "Accessing Pentagon... Access Denied (obviously)",
-  "Rerouting through 7 proxies...",
-  "Loading hacker_tool.exe...",
-  "Decrypting password: ************ → 'password123' (classic)",
-  "Downloading more RAM...",
-  "Overclocking CPU to 200GHz...",
-  "Entering the Matrix...",
-  "ls -la /root/secret_plans",
-  "cat /etc/shadow | grep root",
-  "ping -t google.com -s 65500",
-  "Compiling kernel module...",
-  "Running rm -rf node_modules && npm install (the real hack)",
-  "Activating Skynet... just kidding.",
-  "sudo make me a sandwich",
-  "",
-  ">>> HACK COMPLETE <<<",
-  "Just kidding. You've been pranked.",
-  "But seriously — nice try. :)",
-];
 
 function applyTheme(themeName: string) {
   const theme = THEMES[themeName];
   if (!theme) return;
-  const root = document.documentElement;
+  const target =
+    document.querySelector<HTMLElement>(".terminal-page") ??
+    document.documentElement;
   Object.entries(theme).forEach(([key, value]) => {
-    root.style.setProperty(key, value);
+    target.style.setProperty(key, value);
   });
 }
 
@@ -104,24 +42,11 @@ export default function Terminal() {
   const matrixCanvasRef = useRef<HTMLCanvasElement>(null);
   const matrixAnimRef = useRef<number>(0);
 
-  // Typing effect for welcome message on mount
+  // Welcome message on mount
   useEffect(() => {
-    let cancelled = false;
-    let lineIndex = 0;
-
-    function addNextLine() {
-      if (cancelled || lineIndex >= WELCOME_MESSAGE.length) return;
-      const line = WELCOME_MESSAGE[lineIndex];
-      lineIndex++;
-      setHistory((prev) => [...prev, { type: "output", content: line }]);
-      const delay = lineIndex < WELCOME_MESSAGE.length ? 60 : 0;
-      setTimeout(addNextLine, delay);
-    }
-
-    setTimeout(addNextLine, 200);
-    return () => {
-      cancelled = true;
-    };
+    setTimeout(() => {
+      setHistory([{ type: "welcome", content: WELCOME_MESSAGE.join("\n") }]);
+    }, 200);
   }, []);
 
   const scrollToBottom = useCallback(() => {
@@ -335,7 +260,7 @@ export default function Terminal() {
               opacity: 0.8,
             }}
           >
-            There is no spoon.
+            숟가락은 없다.
           </div>
         </div>
       )}
@@ -365,13 +290,34 @@ export default function Terminal() {
             <span className="w-3 h-3 rounded-full bg-[#28c840]" />
           </div>
           <span className="terminal-title">visitor@nahwan.kim: ~</span>
-          <div className="w-14" />
+          <a
+            href="/"
+            style={{
+              fontSize: "0.75rem",
+              color: "rgba(248,248,242,0.5)",
+              textDecoration: "none",
+              padding: "2px 10px",
+              borderRadius: 10,
+              border: "1px solid rgba(255,255,255,0.1)",
+              transition: "color 0.2s, border-color 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.color = "#f8f8f2";
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.3)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.color = "rgba(248,248,242,0.5)";
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.1)";
+            }}
+          >
+            🏘️ 빌리지
+          </a>
         </div>
 
         {/* Terminal Body */}
         <div ref={terminalRef} className="terminal-body">
           {history.map((line, i) => (
-            <div key={i} className="terminal-line">
+            <div key={i} className={line.type === "welcome" ? "" : "terminal-line"}>
               {line.type === "input" ? (
                 <span>
                   <span style={{ color: "var(--green)" }}>visitor</span>
@@ -382,6 +328,20 @@ export default function Terminal() {
                   <span style={{ color: "var(--text)" }}>$ </span>
                   <span style={{ color: "var(--text)" }}>{line.content}</span>
                 </span>
+              ) : line.type === "welcome" ? (
+                <div
+                  style={{
+                    border: "1px solid rgba(255, 255, 255, 0.15)",
+                    borderRadius: 6,
+                    padding: "12px 16px",
+                    marginBottom: 8,
+                    color: "var(--text)",
+                    whiteSpace: "pre-wrap",
+                    lineHeight: 1.8,
+                  }}
+                >
+                  {line.content}
+                </div>
               ) : (
                 <span
                   className="terminal-output-line"
