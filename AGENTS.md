@@ -3,7 +3,7 @@
 # nahwan-kim
 
 ## Purpose
-김나환(Nahwan Kim)의 인터랙티브 포트폴리오 웹사이트. 두 가지 체험 모드를 제공한다: (1) Three.js 기반 3D 빌리지 모드 — 마을을 돌아다니며 건물에 접근해 정보를 확인, (2) CLI/터미널 모드 — 텍스트 기반 인터페이스에서 명령어로 포트폴리오 탐색. Next.js 16 + React 19 + TypeScript로 구축되었으며, Docker/Caddy를 통해 OCI 서버에 배포된다.
+김나환(Nahwan Kim)의 인터랙티브 포트폴리오 웹사이트. 두 가지 체험 모드를 제공한다: (1) Three.js 기반 3D 빌리지 모드 — 마을을 돌아다니며 건물에 접근해 정보를 확인, (2) CLI/터미널 모드 — 텍스트 기반 인터페이스에서 명령어로 포트폴리오 탐색. Next.js 16 + React 19 + TypeScript로 구축되었으며, Docker Compose와 호스트 Nginx를 통해 OCI 서버에 배포된다.
 
 ## Key Files
 
@@ -13,8 +13,7 @@
 | `next.config.ts` | Next.js 설정 — `output: "standalone"` 모드 |
 | `tsconfig.json` | TypeScript 설정 — strict mode, `@/*` path alias |
 | `Dockerfile` | 멀티스테이지 Docker 빌드 (node:22-alpine) |
-| `docker-compose.yml` | app + Caddy 리버스 프록시 구성 |
-| `Caddyfile` | Caddy HTTPS/리버스 프록시 설정 |
+| `docker-compose.yml` | localhost 전용 포트로 app 컨테이너를 실행하는 배포 구성 |
 | `postcss.config.mjs` | PostCSS (Tailwind CSS 4) 설정 |
 | `eslint.config.mjs` | ESLint 설정 |
 

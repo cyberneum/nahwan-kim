@@ -27,5 +27,5 @@ jobs:
             git remote set-url origin https://github.com/nahwan-kim/nahwan.kim.git
             git pull --ff-only origin main
             docker compose build --no-cache
-            docker compose up -d
+            docker compose up -d --remove-orphans
             docker image prune -f
