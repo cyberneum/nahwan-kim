@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Nahwan Kim
 
-First, run the development server:
+### AI-native product engineering — from firmware to production.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<br />
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Current Focus**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Making AI agents execute, not just suggest.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+<br />
 
-## Learn More
+<a href="https://tokscale.ai/u/nahwan-kim">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://tokscale.ai/api/embed/nahwan-kim/svg?template=minimal&amp;color=monochrome&amp;rank=percent&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://tokscale.ai/api/embed/nahwan-kim/svg?template=minimal&amp;color=monochrome&amp;rank=percent&amp;theme=light">
+    <img alt="Tokscale usage statistics" src="https://tokscale.ai/api/embed/nahwan-kim/svg?template=minimal&amp;color=monochrome&amp;rank=percent">
+  </picture>
+</a>
 
-To learn more about Next.js, take a look at the following resources:
+<br />
+<br />
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+[Byteria](https://byteria.im) · [Email](mailto:me@nahwan.kim)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</div>
