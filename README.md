@@ -9,12 +9,12 @@
   <tr>
     <td width="33.33%" align="center" valign="middle">
       <strong>Agentic Systems</strong><br /><br />
-      Agents that coordinate.<br />
-      Systems that finish work.
+      Agents coordinate.<br />
+      Work gets finished.
     </td>
     <td width="33.33%" align="center" valign="middle">
-      <strong>Embedded Engineering</strong><br /><br />
-      Firmware for real devices.<br />
+      <strong>Embedded Systems</strong><br /><br />
+      Firmware for devices.<br />
       Built for the real world.
     </td>
     <td width="33.33%" align="center" valign="middle">
