@@ -8,17 +8,17 @@
 <table width="100%">
   <tr>
     <td width="220" align="center" valign="middle" nowrap>
-      <strong>Agentic Systems</strong><br /><br />
+      <strong><code>Agentic Systems</code></strong><br /><br />
       Agents coordinate.<br />
       Work gets finished.
     </td>
     <td width="220" align="center" valign="middle" nowrap>
-      <strong>Embedded Systems</strong><br /><br />
+      <strong><code>Embedded Systems</code></strong><br /><br />
       Firmware for devices.<br />
       Built for the real world.
     </td>
     <td width="220" align="center" valign="middle" nowrap>
-      <strong>Product Engineering</strong><br /><br />
+      <strong><code>Product Engineering</code></strong><br /><br />
       Across every layer.<br />
       Shipped end to end.
     </td>
@@ -44,6 +44,6 @@ Making AI agents execute, not just suggest.
 
 **Have a hard problem worth solving?**
 
-[Work with Byteria](https://byteria.im) · [Get in touch](mailto:me@nahwan.kim)
+[Work with BYTERIA](https://byteria.im) · [Get in touch](mailto:me@nahwan.kim)
 
 </div>
