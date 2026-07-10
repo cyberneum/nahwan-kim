@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - README.md
       - .github/workflows/deploy.yml
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -20,9 +21,11 @@ jobs:
           username: ${{ secrets.OCI_USER }}
           key: ${{ secrets.OCI_SSH_KEY }}
           script: |
-            cd ~/nahwan-kim || git clone https://github.com/nahwan-kim/nahwan-kim.git ~/nahwan-kim
+            set -eu
+            cd ~/nahwan-kim || git clone https://github.com/nahwan-kim/nahwan.kim.git ~/nahwan-kim
             cd ~/nahwan-kim
-            git pull origin main
+            git remote set-url origin https://github.com/nahwan-kim/nahwan.kim.git
+            git pull --ff-only origin main
             docker compose build --no-cache
             docker compose up -d
             docker image prune -f

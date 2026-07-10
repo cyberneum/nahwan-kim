@@ -1,49 +1,33 @@
-<div align="center">
+# nahwan.kim
 
-# Nahwan Kim
+Interactive personal portfolio for Nahwan Kim, built around two ways to explore:
 
-### AI-native product engineering — from firmware to production.
+- **Village mode** — a Three.js world where portfolio content lives inside interactive spaces.
+- **CLI mode** — a terminal-style interface for navigating experience, projects, and skills.
 
-<br />
-<table width="100%">
-  <tr>
-    <td width="220" align="center" valign="middle" nowrap>
-      <strong><code>Agentic Systems</code></strong><br /><br />
-      Agents coordinate.<br />
-      Work gets finished.
-    </td>
-    <td width="220" align="center" valign="middle" nowrap>
-      <strong><code>Embedded Systems</code></strong><br /><br />
-      Firmware for devices.<br />
-      Built for the real world.
-    </td>
-    <td width="220" align="center" valign="middle" nowrap>
-      <strong><code>Product Engineering</code></strong><br /><br />
-      Across every layer.<br />
-      Shipped end to end.
-    </td>
-  </tr>
-</table>
+## Stack
 
-<hr />
+- Next.js 16 and React 19
+- TypeScript and Tailwind CSS 4
+- Three.js, React Three Fiber, and Drei
+- Docker Compose and Caddy
 
-<strong><code>CURRENT FOCUS</code></strong>
+## Development
 
-### *Making AI agents execute — not just suggest.*
+```bash
+npm install
+npm run dev
+```
 
-<br />
-<a href="https://tokscale.ai/u/nahwan-kim">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://tokscale.ai/api/embed/nahwan-kim/svg?template=blueprint&amp;color=blue&amp;rank=percent&amp;theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://tokscale.ai/api/embed/nahwan-kim/svg?template=blueprint&amp;color=blue&amp;rank=percent&amp;theme=light">
-    <img alt="Tokscale usage statistics" src="https://tokscale.ai/api/embed/nahwan-kim/svg?template=blueprint&amp;color=blue&amp;rank=percent">
-  </picture>
-</a>
+Open [http://localhost:3000](http://localhost:3000).
 
-<hr />
+## Verification
 
-**Have a hard problem worth solving?**
+```bash
+npm run lint
+npm run build
+```
 
-[Work with BYTERIA](https://byteria.im) · [Get in touch](mailto:me@nahwan.kim)
+## Deployment
 
-</div>
+The application is packaged as a standalone Next.js server and deployed to OCI with Docker Compose. Pushes that change application or deployment files trigger the GitHub Actions deployment workflow.
