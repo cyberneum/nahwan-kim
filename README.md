@@ -7,17 +7,17 @@
 <br />
 <table width="100%">
   <tr>
-    <td width="33.33%" align="center" valign="middle">
+    <td width="33.33%" align="center" valign="middle" nowrap>
       <strong>Agentic Systems</strong><br /><br />
       Agents coordinate.<br />
       Work gets finished.
     </td>
-    <td width="33.33%" align="center" valign="middle">
+    <td width="33.33%" align="center" valign="middle" nowrap>
       <strong>Embedded Systems</strong><br /><br />
       Firmware for devices.<br />
       Built for the real world.
     </td>
-    <td width="33.33%" align="center" valign="middle">
+    <td width="33.33%" align="center" valign="middle" nowrap>
       <strong>Product Engineering</strong><br /><br />
       Across every layer.<br />
       Shipped end to end.
