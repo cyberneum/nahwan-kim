@@ -9,18 +9,18 @@
   <tr>
     <td width="33.33%" align="center" valign="middle">
       <strong>Agentic Systems</strong><br /><br />
-      Agents that execute, coordinate,<br />
-      and finish real work.
+      Agents that coordinate.<br />
+      Systems that finish work.
     </td>
     <td width="33.33%" align="center" valign="middle">
       <strong>Embedded Engineering</strong><br /><br />
-      Firmware and connected devices,<br />
-      built for the real world.
+      Firmware for real devices.<br />
+      Built for the real world.
     </td>
     <td width="33.33%" align="center" valign="middle">
       <strong>Product Engineering</strong><br /><br />
-      Products across the stack,<br />
-      shipped end to end.
+      Products across the stack.<br />
+      Shipped end to end.
     </td>
   </tr>
 </table>
