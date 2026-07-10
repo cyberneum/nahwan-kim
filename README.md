@@ -7,22 +7,25 @@
 <br />
 <table>
   <tr>
-    <td width="33%" align="center">
-      <strong>Agentic Systems</strong><br />
-      <sub>Agents that execute, coordinate, and finish work.</sub>
+    <td width="33.33%" align="center" valign="middle">
+      <strong>Agentic Systems</strong><br /><br />
+      Agents that execute, coordinate,<br />
+      and finish real work.
     </td>
-    <td width="33%" align="center">
-      <strong>Embedded Engineering</strong><br />
-      <sub>Firmware and connected devices built for the real world.</sub>
+    <td width="33.33%" align="center" valign="middle">
+      <strong>Embedded Engineering</strong><br /><br />
+      Firmware and connected devices,<br />
+      built for the real world.
     </td>
-    <td width="33%" align="center">
-      <strong>Product Engineering</strong><br />
-      <sub>Web, mobile, backend, and infrastructure shipped end to end.</sub>
+    <td width="33.33%" align="center" valign="middle">
+      <strong>Product Engineering</strong><br /><br />
+      Products across every software layer,<br />
+      shipped end to end.
     </td>
   </tr>
 </table>
 
-<br />
+<hr />
 
 **Current Focus**
 
@@ -37,8 +40,7 @@ Making AI agents execute, not just suggest.
   </picture>
 </a>
 
-<br />
-<br />
+<hr />
 
 **Have a hard problem worth solving?**
 
