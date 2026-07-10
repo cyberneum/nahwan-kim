@@ -27,9 +27,9 @@
 
 <hr />
 
-**Current Focus**
+<strong><code>CURRENT FOCUS</code></strong>
 
-Making AI agents execute, not just suggest.
+### *Making AI agents execute — not just suggest.*
 
 <br />
 <a href="https://tokscale.ai/u/nahwan-kim">
