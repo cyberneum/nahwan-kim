@@ -3,6 +3,9 @@ name: Deploy to OCI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - README.md
+      - .github/workflows/deploy.yml
 
 jobs:
   deploy:
