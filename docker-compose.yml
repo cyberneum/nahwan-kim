@@ -30,3 +30,5 @@ volumes:
 
 networks:
   web:
+    external: true
+    name: nahwan-kim_web
