@@ -5,7 +5,7 @@
 ### AI-native product engineering — from firmware to production.
 
 <br />
-<table>
+<table width="100%">
   <tr>
     <td width="33.33%" align="center" valign="middle">
       <strong>Agentic Systems</strong><br /><br />
