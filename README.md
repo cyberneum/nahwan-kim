@@ -5,6 +5,24 @@
 ### AI-native product engineering — from firmware to production.
 
 <br />
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <strong>Agentic Systems</strong><br />
+      <sub>Agents that execute, coordinate, and finish work.</sub>
+    </td>
+    <td width="33%" align="center">
+      <strong>Embedded Engineering</strong><br />
+      <sub>Firmware and connected devices built for the real world.</sub>
+    </td>
+    <td width="33%" align="center">
+      <strong>Product Engineering</strong><br />
+      <sub>Web, mobile, backend, and infrastructure shipped end to end.</sub>
+    </td>
+  </tr>
+</table>
+
+<br />
 
 **Current Focus**
 
@@ -21,6 +39,8 @@ Making AI agents execute, not just suggest.
 
 <br />
 
-[Byteria](https://byteria.im) · [Email](mailto:me@nahwan.kim)
+**Have a hard problem worth solving?**
+
+[Work with Byteria](https://byteria.im) · [Get in touch](mailto:me@nahwan.kim)
 
 </div>
