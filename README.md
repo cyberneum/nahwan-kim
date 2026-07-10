@@ -19,7 +19,7 @@
     </td>
     <td width="33.33%" align="center" valign="middle">
       <strong>Product Engineering</strong><br /><br />
-      Products across the stack.<br />
+      Across every layer.<br />
       Shipped end to end.
     </td>
   </tr>
