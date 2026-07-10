@@ -20,7 +20,7 @@ jobs:
           username: ${{ secrets.OCI_USER }}
           key: ${{ secrets.OCI_SSH_KEY }}
           script: |
-            cd ~/nahwan-kim || git clone https://github.com/cyberneum/nahwan-kim.git ~/nahwan-kim
+            cd ~/nahwan-kim || git clone https://github.com/nahwan-kim/nahwan-kim.git ~/nahwan-kim
             cd ~/nahwan-kim
             git pull origin main
             docker compose build --no-cache
